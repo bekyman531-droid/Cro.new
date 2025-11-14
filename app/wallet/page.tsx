@@ -97,49 +97,57 @@ const paymentMethods = [
 export default function WalletPage() {
   return (
     <div className="space-y-8 animate-fade-in">
-      {/* Header */}
-      <section className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-primary to-gold-secondary">
-          My Wallet
-        </h1>
-        <p className="text-xl text-dark-muted max-w-2xl mx-auto">
-          Manage your funds, view transactions, and make deposits or withdrawals
-        </p>
+      {/* Header with Premium Styling */}
+      <section className="relative overflow-hidden rounded-2xl p-12 md:p-16 text-center space-y-4 bg-gradient-to-r from-blue-600/20 via-dark-surface to-cyan-600/20 border border-neon-cyan/30">
+        <div className="relative z-10 space-y-4">
+          <h1 className="hero-title">
+            My Wallet
+          </h1>
+          <p className="text-xl text-dark-muted max-w-2xl mx-auto">
+            Manage your funds, view transactions, and make deposits or withdrawals
+          </p>
+        </div>
       </section>
 
       {/* Balance Cards */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="card bg-gradient-to-br from-dark-surface to-dark-card border-l-4 border-gold-primary">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-dark-muted">Total Balance</span>
-            <Wallet className="w-5 h-5 text-gold-primary" />
+        <div className="card-premium border-l-4 border-gold-primary hover:shadow-glow-gold">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm text-dark-muted font-semibold">Total Balance</span>
+            <div className="w-10 h-10 bg-gold-primary/20 rounded-lg flex items-center justify-center">
+              <Wallet className="w-5 h-5 text-gold-primary" />
+            </div>
           </div>
-          <div className="text-3xl font-bold text-gold-primary">
+          <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-primary to-yellow-400">
             ${balance.total.toFixed(2)}
           </div>
-          <div className="text-sm text-dark-muted mt-1">{balance.currency}</div>
+          <div className="text-sm text-neon-blue mt-2">{balance.currency}</div>
         </div>
 
-        <div className="card bg-gradient-to-br from-dark-surface to-dark-card border-l-4 border-green-500">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-dark-muted">Available</span>
-            <TrendingUp className="w-5 h-5 text-green-500" />
+        <div className="card-premium border-l-4 border-neon-green hover:shadow-neon-green">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm text-dark-muted font-semibold">Available</span>
+            <div className="w-10 h-10 bg-neon-green/20 rounded-lg flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-neon-green" />
+            </div>
           </div>
-          <div className="text-3xl font-bold text-green-500">
+          <div className="text-4xl font-bold text-neon-green">
             ${balance.available.toFixed(2)}
           </div>
-          <div className="text-sm text-dark-muted mt-1">Ready to play</div>
+          <div className="text-sm text-neon-cyan mt-2">Ready to play</div>
         </div>
 
-        <div className="card bg-gradient-to-br from-dark-surface to-dark-card border-l-4 border-purple-500">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-dark-muted">Bonus Balance</span>
-            <Gift className="w-5 h-5 text-purple-500" />
+        <div className="card-premium border-l-4 border-neon-purple hover:shadow-neon-purple">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm text-dark-muted font-semibold">Bonus Balance</span>
+            <div className="w-10 h-10 bg-neon-purple/20 rounded-lg flex items-center justify-center">
+              <Gift className="w-5 h-5 text-neon-purple" />
+            </div>
           </div>
-          <div className="text-3xl font-bold text-purple-500">
+          <div className="text-4xl font-bold text-neon-purple">
             ${balance.bonus.toFixed(2)}
           </div>
-          <div className="text-sm text-dark-muted mt-1">With wagering</div>
+          <div className="text-sm text-pink-400 mt-2">With wagering</div>
         </div>
       </section>
 
@@ -230,41 +238,47 @@ export default function WalletPage() {
 
       {/* Recent Transactions */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-dark-text">Recent Transactions</h2>
-        <div className="card">
-          <div className="space-y-4">
+        <h2 className="section-title text-2xl">Recent Transactions</h2>
+        <div className="card-premium">
+          <div className="space-y-3">
             {transactions.map((transaction) => (
-              <div key={transaction.id} className="flex items-center justify-between p-4 bg-dark-card rounded-lg hover:bg-dark-surface transition-colors">
+              <div key={transaction.id} className={`flex items-center justify-between p-4 rounded-lg transition-all duration-300 border ${
+                transaction.type === 'deposit' ? 'bg-gradient-to-r from-neon-green/10 to-transparent border-neon-green/30 hover:border-neon-green/60' :
+                transaction.type === 'withdrawal' ? 'bg-gradient-to-r from-red-500/10 to-transparent border-red-500/30 hover:border-red-500/60' :
+                transaction.type === 'win' ? 'bg-gradient-to-r from-gold-primary/10 to-transparent border-gold-primary/30 hover:border-gold-primary/60' :
+                transaction.type === 'bonus' ? 'bg-gradient-to-r from-neon-purple/10 to-transparent border-neon-purple/30 hover:border-neon-purple/60' :
+                'bg-gradient-to-r from-gray-500/10 to-transparent border-gray-500/30 hover:border-gray-500/60'
+              }`}>
                 <div className="flex items-center space-x-4">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                    transaction.type === 'deposit' ? 'bg-green-500/20' :
-                    transaction.type === 'withdrawal' ? 'bg-red-500/20' :
-                    transaction.type === 'win' ? 'bg-gold-primary/20' :
-                    transaction.type === 'bonus' ? 'bg-purple-500/20' :
-                    'bg-gray-500/20'
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg ${
+                    transaction.type === 'deposit' ? 'bg-neon-green/20 text-neon-green' :
+                    transaction.type === 'withdrawal' ? 'bg-red-500/20 text-red-400' :
+                    transaction.type === 'win' ? 'bg-gold-primary/20 text-gold-primary' :
+                    transaction.type === 'bonus' ? 'bg-neon-purple/20 text-neon-purple' :
+                    'bg-gray-500/20 text-gray-400'
                   }`}>
-                    {transaction.type === 'deposit' && <ArrowUpRight className="w-5 h-5 text-green-500" />}
-                    {transaction.type === 'withdrawal' && <ArrowDownRight className="w-5 h-5 text-red-500" />}
-                    {transaction.type === 'win' && <TrendingUp className="w-5 h-5 text-gold-primary" />}
-                    {transaction.type === 'bonus' && <Gift className="w-5 h-5 text-purple-500" />}
-                    {transaction.type === 'bet' && <TrendingDown className="w-5 h-5 text-gray-500" />}
+                    {transaction.type === 'deposit' && '⬆️'}
+                    {transaction.type === 'withdrawal' && '⬇️'}
+                    {transaction.type === 'win' && '⭐'}
+                    {transaction.type === 'bonus' && '🎁'}
+                    {transaction.type === 'bet' && '🎯'}
                   </div>
                   <div>
                     <div className="font-semibold text-dark-text capitalize">{transaction.type}</div>
-                    <div className="text-sm text-dark-muted">{transaction.method}</div>
+                    <div className="text-sm text-neon-blue">{transaction.method}</div>
                     <div className="text-xs text-dark-muted">{transaction.date}</div>
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className={`font-bold ${
-                    transaction.amount > 0 ? 'text-green-500' : 'text-red-500'
+                  <div className={`font-bold text-lg ${
+                    transaction.amount > 0 ? 'text-neon-green' : 'text-red-400'
                   }`}>
                     {transaction.amount > 0 ? '+' : ''}${Math.abs(transaction.amount).toFixed(2)}
                   </div>
-                  <div className={`text-xs px-2 py-1 rounded-full inline-block ${
-                    transaction.status === 'completed' ? 'bg-green-500/20 text-green-500' :
-                    transaction.status === 'pending' ? 'bg-yellow-500/20 text-yellow-500' :
-                    'bg-red-500/20 text-red-500'
+                  <div className={`text-xs px-2 py-1 rounded-full inline-block font-semibold mt-1 ${
+                    transaction.status === 'completed' ? 'bg-neon-green/20 text-neon-green' :
+                    transaction.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' :
+                    'bg-red-500/20 text-red-400'
                   }`}>
                     {transaction.status}
                   </div>

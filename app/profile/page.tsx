@@ -39,30 +39,33 @@ const preferences = [
 export default function ProfilePage() {
   return (
     <div className="space-y-8 animate-fade-in">
-      {/* Header */}
-      <section className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-primary to-gold-secondary">
-          My Profile
-        </h1>
-        <p className="text-xl text-dark-muted max-w-2xl mx-auto">
-          Manage your account, view achievements, and customize your experience
-        </p>
+      {/* Header with Premium Styling */}
+      <section className="relative overflow-hidden rounded-2xl p-12 md:p-16 text-center space-y-4 bg-gradient-to-r from-purple-600/20 via-dark-surface to-pink-600/20 border border-neon-purple/30">
+        <div className="relative z-10 space-y-4">
+          <h1 className="hero-title">
+            My Profile
+          </h1>
+          <p className="text-xl text-dark-muted max-w-2xl mx-auto">
+            Manage your account, view achievements, and customize your experience
+          </p>
+        </div>
       </section>
 
       {/* Profile Card */}
-      <section className="card">
+      <section className="card-premium">
         <div className="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-8">
-          {/* Avatar */}
-          <div className="relative">
-            <div className="w-32 h-32 rounded-full bg-gradient-to-r from-gold-primary to-gold-secondary flex items-center justify-center">
+          {/* Avatar with Premium Styling */}
+          <div className="relative group">
+            <div className="w-32 h-32 rounded-full bg-gradient-to-br from-gold-primary via-neon-purple to-neon-blue flex items-center justify-center shadow-lg shadow-purple-500/50 animate-float">
               {profile.avatar ? (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img src={profile.avatar} alt="Avatar" className="w-32 h-32 rounded-full object-cover" />
               ) : (
                 <User className="w-16 h-16 text-dark-bg" />
               )}
             </div>
-            <button className="absolute bottom-0 right-0 w-10 h-10 bg-gold-primary rounded-full flex items-center justify-center text-dark-bg hover:bg-gold-secondary transition-colors">
-              <Camera className="w-5 h-5" />
+            <button className="absolute bottom-0 right-0 w-12 h-12 bg-gradient-to-r from-neon-cyan to-neon-green rounded-full flex items-center justify-center text-dark-bg hover:shadow-neon-blue transition-all duration-300 shadow-lg group-hover:scale-110">
+              <Camera className="w-6 h-6" />
             </button>
           </div>
 
@@ -113,47 +116,54 @@ export default function ProfilePage() {
 
       {/* Gaming Stats */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-dark-text">Gaming Statistics</h2>
+        <h2 className="section-title text-2xl">Gaming Statistics</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat, index) => (
-            <div key={stat.label} className="card text-center animate-slide-up" style={{ animationDelay: `${index * 100}ms` }}>
-              <div className="text-2xl font-bold text-gold-primary mb-1">{stat.value}</div>
-              <div className="text-sm text-dark-muted mb-2">{stat.label}</div>
-              <div className={`flex items-center justify-center space-x-1 text-sm ${
-                stat.trend === 'up' ? 'text-green-500' : 'text-red-500'
-              }`}>
-                {stat.trend === 'up' ? <TrendingUp className="w-4 h-4" /> : <TrendingUp className="w-4 h-4 rotate-180" />}
-                <span>{stat.change}</span>
+          {stats.map((stat, index) => {
+            const colors = ['from-neon-blue to-neon-cyan', 'from-neon-green to-vibrant-green', 'from-neon-purple to-vibrant-purple', 'from-gold-primary to-yellow-400']
+            return (
+              <div key={stat.label} className="card-premium text-center animate-slide-up hover:shadow-premium" style={{ animationDelay: `${index * 100}ms` }}>
+                <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-primary to-neon-purple mb-2">{stat.value}</div>
+                <div className="text-sm text-dark-muted mb-3">{stat.label}</div>
+                <div className={`flex items-center justify-center space-x-1 text-sm font-semibold px-3 py-1 rounded-full w-fit mx-auto ${
+                  stat.trend === 'up' ? 'bg-neon-green/20 text-neon-green' : 'bg-red-500/20 text-red-400'
+                }`}>
+                  {stat.trend === 'up' ? <TrendingUp className="w-4 h-4" /> : <TrendingUp className="w-4 h-4 rotate-180" />}
+                  <span>{stat.change}</span>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </section>
 
       {/* Achievements */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-dark-text">Achievements</h2>
+        <h2 className="section-title text-2xl">Achievements</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {achievements.map((achievement) => (
             <div
               key={achievement.id}
-              className={`card relative ${achievement.unlocked ? 'border-gold-primary/50' : 'opacity-60'} hover:scale-105 transition-all duration-300 animate-slide-up`}
+              className={`card-premium relative hover:scale-105 transition-all duration-300 animate-slide-up overflow-hidden group ${
+                achievement.unlocked ? 'border border-gold-primary/60' : 'opacity-60'
+              }`}
             >
               <div className="text-center space-y-3">
-                <div className={`text-4xl ${achievement.unlocked ? '' : 'grayscale'}`}>
+                <div className={`text-5xl transform group-hover:scale-110 transition-transform duration-300 ${achievement.unlocked ? '' : 'grayscale'}`}>
                   {achievement.icon}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-dark-text">{achievement.name}</h3>
+                  <h3 className={`font-bold text-dark-text group-hover:text-gold-primary transition-colors ${
+                    achievement.unlocked ? '' : 'text-dark-muted'
+                  }`}>{achievement.name}</h3>
                   <p className="text-sm text-dark-muted">{achievement.description}</p>
                 </div>
                 {achievement.unlocked ? (
-                  <div className="text-xs text-green-500">
+                  <div className="text-xs bg-neon-green/20 text-neon-green px-3 py-1 rounded-full inline-block font-semibold">
                     <Check className="w-4 h-4 inline mr-1" />
                     Unlocked {achievement.date}
                   </div>
                 ) : (
-                  <div className="text-xs text-dark-muted">
+                  <div className="text-xs bg-dark-card text-neon-blue px-3 py-1 rounded-full inline-block font-semibold">
                     Progress: {achievement.progress}
                   </div>
                 )}

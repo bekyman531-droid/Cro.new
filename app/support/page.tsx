@@ -121,7 +121,7 @@ export default function SupportPage() {
           Help & Support
         </h1>
         <p className="text-xl text-dark-muted max-w-2xl mx-auto">
-          We're here to help you with any questions or issues you might have
+          We&apos;re here to help you with any questions or issues you might have
         </p>
       </section>
 

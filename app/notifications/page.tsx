@@ -112,22 +112,24 @@ export default function NotificationsPage() {
 
   return (
     <div className="space-y-8 animate-fade-in">
-      {/* Header */}
-      <section className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-primary to-gold-secondary">
-          Notifications
-        </h1>
-        <p className="text-xl text-dark-muted max-w-2xl mx-auto">
-          Stay updated with your account activity, promotions, and game updates
-        </p>
-        {unreadCount > 0 && (
-          <div className="inline-flex items-center space-x-2 bg-gold-primary/20 px-4 py-2 rounded-full">
-            <Bell className="w-4 h-4 text-gold-primary" />
-            <span className="text-gold-primary font-semibold">
-              {unreadCount} unread notification{unreadCount > 1 ? 's' : ''}
-            </span>
-          </div>
-        )}
+      {/* Header with Premium Styling */}
+      <section className="relative overflow-hidden rounded-2xl p-12 md:p-16 text-center space-y-4 bg-gradient-to-r from-yellow-600/20 via-dark-surface to-orange-600/20 border border-gold-primary/30">
+        <div className="relative z-10 space-y-4">
+          <h1 className="hero-title">
+            Notifications
+          </h1>
+          <p className="text-xl text-dark-muted max-w-2xl mx-auto">
+            Stay updated with your account activity, promotions, and game updates
+          </p>
+          {unreadCount > 0 && (
+            <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-gold-primary/30 to-red-500/30 px-4 py-2 rounded-full border border-gold-primary/50">
+              <Bell className="w-4 h-4 text-gold-primary animate-pulse" />
+              <span className="text-gold-primary font-bold">
+                {unreadCount} unread notification{unreadCount > 1 ? 's' : ''}
+              </span>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* Quick Actions */}
@@ -165,35 +167,35 @@ export default function NotificationsPage() {
 
       {/* Notifications List */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-dark-text">All Notifications</h2>
-        <div className="space-y-4">
+        <h2 className="section-title text-2xl">All Notifications</h2>
+        <div className="space-y-3">
           {notifications.map((notification) => {
             const Icon = notification.icon
             return (
               <div
                 key={notification.id}
-                className={`card relative ${!notification.read ? 'border-l-4 border-gold-primary bg-gold-primary/5' : ''} hover:scale-[1.02] transition-all duration-300 animate-slide-up`}
+                className={`card-premium relative ${!notification.read ? 'border-l-4 border-gold-primary bg-gradient-to-r from-gold-primary/10 to-transparent' : ''} hover:scale-[1.02] transition-all duration-300 animate-slide-up`}
               >
                 <div className="flex items-start space-x-4">
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${notification.color} flex items-center justify-center flex-shrink-0`}>
-                    <Icon className="w-6 h-6 text-white" />
+                  <div className={`w-14 h-14 rounded-full bg-gradient-to-br ${notification.color} flex items-center justify-center flex-shrink-0 shadow-lg hover:shadow-lg`}>
+                    <Icon className="w-7 h-7 text-white" />
                   </div>
                   
                   <div className="flex-1 space-y-2">
                     <div className="flex items-start justify-between">
                       <div>
-                        <h3 className="font-semibold text-dark-text">{notification.title}</h3>
-                        <p className="text-dark-muted">{notification.message}</p>
+                        <h3 className="font-bold text-dark-text group-hover:text-gold-primary transition-colors">{notification.title}</h3>
+                        <p className="text-dark-muted text-sm">{notification.message}</p>
                       </div>
                       {!notification.read && (
-                        <div className="w-2 h-2 bg-gold-primary rounded-full animate-pulse"></div>
+                        <div className="w-3 h-3 bg-gradient-to-r from-gold-primary to-red-500 rounded-full animate-pulse shadow-lg shadow-gold-primary"></div>
                       )}
                     </div>
                     
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-dark-muted">{notification.time}</span>
+                      <span className="text-xs text-dark-muted font-medium">{notification.time}</span>
                       {notification.action && (
-                        <button className="btn-primary py-2 px-4 text-sm">
+                        <button className="btn-vibrant py-2 px-4 text-xs">
                           {notification.action}
                         </button>
                       )}
@@ -261,21 +263,21 @@ export default function NotificationsPage() {
 
       {/* Quick Stats */}
       <section className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="card text-center">
-          <div className="text-2xl font-bold text-gold-primary">{unreadCount}</div>
-          <div className="text-sm text-dark-muted">Unread</div>
+        <div className="card-premium text-center hover:shadow-glow-gold">
+          <div className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-primary to-yellow-400">{unreadCount}</div>
+          <div className="text-sm text-neon-blue font-semibold mt-2">Unread</div>
         </div>
-        <div className="card text-center">
-          <div className="text-2xl font-bold text-green-500">12</div>
-          <div className="text-sm text-dark-muted">This Week</div>
+        <div className="card-premium text-center hover:shadow-neon-green">
+          <div className="text-3xl font-bold text-neon-green">12</div>
+          <div className="text-sm text-dark-muted font-semibold mt-2">This Week</div>
         </div>
-        <div className="card text-center">
-          <div className="text-2xl font-bold text-blue-500">3</div>
-          <div className="text-sm text-dark-muted">Active Bonuses</div>
+        <div className="card-premium text-center hover:shadow-neon-blue">
+          <div className="text-3xl font-bold text-neon-cyan">3</div>
+          <div className="text-sm text-dark-muted font-semibold mt-2">Active Bonuses</div>
         </div>
-        <div className="card text-center">
-          <div className="text-2xl font-bold text-purple-500">98%</div>
-          <div className="text-sm text-dark-muted">Read Rate</div>
+        <div className="card-premium text-center hover:shadow-neon-purple">
+          <div className="text-3xl font-bold text-neon-purple">98%</div>
+          <div className="text-sm text-dark-muted font-semibold mt-2">Read Rate</div>
         </div>
       </section>
     </div>
