@@ -1,6 +1,15 @@
 # BetGold - Premium Betting Platform
 
-A complete, modern betting platform frontend built with React, TypeScript, and TailwindCSS.
+A complete, modern betting platform with frontend and API built with React, TypeScript, TailwindCSS, and Netlify Functions.
+
+## 🚀 Live Demo
+
+**Frontend**: Deploy to Netlify to get your live URL
+**API**: Serverless functions on the same domain (/.netlify/functions)
+
+👉 **Quick Deploy**: [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy)
+
+📖 See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
 
 ## Features
 
@@ -57,11 +66,21 @@ A complete, modern betting platform frontend built with React, TypeScript, and T
 
 ## Tech Stack
 
+### Frontend
 - **React 19** - UI library
 - **TypeScript** - Type safety
 - **Vite** - Build tool
 - **TailwindCSS 4** - Styling
 - **React Router** - Navigation
+
+### Backend (API)
+- **Netlify Functions** - Serverless functions
+- **TypeScript** - Type safety
+- **Mock data** - For demonstration (replace with real database)
+
+### Deployment
+- **Netlify** - Hosting platform (free tier)
+- **GitHub** - Version control and CI/CD
 
 ## Getting Started
 
@@ -97,6 +116,8 @@ npm run preview
 src/
 ├── components/       # Reusable components
 │   └── Layout.tsx   # Main layout with navigation
+├── config/          # Configuration files
+│   └── api.ts       # API endpoints and config
 ├── context/         # React context providers
 │   └── AuthContext.tsx
 ├── pages/           # Page components
@@ -116,6 +137,12 @@ src/
 ├── App.tsx          # Main app component with routing
 ├── main.tsx         # Entry point
 └── index.css        # Global styles
+
+netlify/
+└── functions/       # Serverless API functions
+├── auth.ts      # Authentication endpoints
+├── wallet.ts    # Wallet operations
+└── health.ts    # Health check endpoint
 ```
 
 ## Default Login
@@ -165,6 +192,61 @@ Edit `tailwind.config.js` to customize the color scheme:
 Replace mock data in:
 - `src/context/AuthContext.tsx` - Authentication
 - Individual page components - API calls for data
+
+## API Documentation
+
+The application includes serverless API functions deployed on Netlify:
+
+### Available Endpoints
+
+**Health Check**
+```
+GET /.netlify/functions/health
+```
+Returns API status and version information.
+
+**Authentication**
+```
+POST /.netlify/functions/auth/login
+Body: { email, password }
+
+POST /.netlify/functions/auth/login/phone
+Body: { phone, otp }
+
+POST /.netlify/functions/auth/login/social
+Body: { provider }
+
+POST /.netlify/functions/auth/register
+Body: { email, password, name }
+```
+
+**Wallet Operations**
+```
+POST /.netlify/functions/wallet/deposit
+Body: { amount, method, userId }
+
+POST /.netlify/functions/wallet/withdraw
+Body: { amount, method, address, userId }
+
+GET /.netlify/functions/wallet/transactions/{userId}
+```
+
+All endpoints support CORS and return JSON responses.
+
+### Testing the API
+
+After deployment, visit `/test-deployment.html` on your deployed site to run automated tests of all endpoints.
+
+Or test manually with curl:
+```bash
+# Health check
+curl https://your-site.netlify.app/.netlify/functions/health
+
+# Login test
+curl -X POST https://your-site.netlify.app/.netlify/functions/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@test.com","password":"test123"}'
+```
 
 ## Browser Support
 
