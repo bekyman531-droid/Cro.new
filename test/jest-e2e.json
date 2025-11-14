@@ -1,0 +1,5 @@
+{
+  "extends": "./jest.config.js",
+  "displayName": 'e2e',
+  "testMatch": ['<rootDir>/test/**/*.e2e-spec.ts'],
+}
