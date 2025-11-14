@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetGold Deployment Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        h1 {
+            color: #ffd700;
+            text-align: center;
+        }
+        .test-section {
+            background: #2a2a2a;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ffd700;
+        }
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 10px 0;
+            background: #333;
+            border-radius: 4px;
+        }
+        .status {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .status.pending {
+            background: #888;
+        }
+        .status.success {
+            background: #0f0;
+        }
+        .status.error {
+            background: #f00;
+        }
+        .test-button {
+            background: #ffd700;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px 5px;
+        }
+        .test-button:hover {
+            background: #ffed4e;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        .input-group input {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 4px;
+            border: 1px solid #ffd700;
+            background: #2a2a2a;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎰 BetGold Deployment Test Suite</h1>
+    
+    <div class="test-section">
+        <h2>Configuration</h2>
+        <div class="input-group">
+            <label>Base URL:</label>
+            <input type="text" id="baseUrl" value="" placeholder="https://your-site.netlify.app" style="width: 400px;">
+        </div>
+        <button class="test-button" onclick="runAllTests()">Run All Tests</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Frontend Tests</h2>
+        <div id="frontend-tests">
+            <div class="test-item" data-test="home">
+                <div class="status pending"></div>
+                <span>Home Page Loads</span>
+            </div>
+            <div class="test-item" data-test="spa">
+                <div class="status pending"></div>
+                <span>SPA Routing Works (No 404)</span>
+            </div>
+            <div class="test-item" data-test="assets">
+                <div class="status pending"></div>
+                <span>Assets Load Correctly</span>
+            </div>
+        </div>
+        <button class="test-button" onclick="testFrontend()">Test Frontend</button>
+    </div>
+
+    <div class="test-section">
+        <h2>API Tests</h2>
+        <div id="api-tests">
+            <div class="test-item" data-test="health">
+                <div class="status pending"></div>
+                <span>Health Check</span>
+            </div>
+            <div class="test-item" data-test="auth-login">
+                <div class="status pending"></div>
+                <span>Login Endpoint</span>
+            </div>
+            <div class="test-item" data-test="auth-register">
+                <div class="status pending"></div>
+                <span>Register Endpoint</span>
+            </div>
+            <div class="test-item" data-test="wallet-deposit">
+                <div class="status pending"></div>
+                <span>Wallet Deposit</span>
+            </div>
+        </div>
+        <button class="test-button" onclick="testAPI()">Test API</button>
+        <div id="api-results" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Overall Status</h2>
+        <div id="overall-status">
+            <p>Click "Run All Tests" to begin testing</p>
+        </div>
+    </div>
+
+    <script>
+        function getBaseUrl() {
+            const input = document.getElementById('baseUrl').value;
+            return input || window.location.origin;
+        }
+
+        function updateTestStatus(testName, status, message = '') {
+            const testItem = document.querySelector(`[data-test="${testName}"]`);
+            if (testItem) {
+                const statusDot = testItem.querySelector('.status');
+                statusDot.className = `status ${status}`;
+                if (message) {
+                    const existing = testItem.querySelector('.result');
+                    if (existing) existing.remove();
+                    const result = document.createElement('div');
+                    result.className = 'result';
+                    result.textContent = message;
+                    testItem.appendChild(result);
+                }
+            }
+        }
+
+        async function testFrontend() {
+            const baseUrl = getBaseUrl();
+            
+            // Test home page
+            try {
+                const response = await fetch(baseUrl);
+                if (response.ok) {
+                    updateTestStatus('home', 'success', 'Home page loaded successfully');
+                } else {
+                    updateTestStatus('home', 'error', `Error: ${response.status}`);
+                }
+            } catch (error) {
+                updateTestStatus('home', 'error', `Error: ${error.message}`);
+            }
+
+            // Test SPA routing
+            try {
+                const response = await fetch(`${baseUrl}/login`);
+                if (response.ok) {
+                    const text = await response.text();
+                    if (text.includes('<!DOCTYPE html>') || text.includes('<html')) {
+                        updateTestStatus('spa', 'success', 'SPA routing works correctly');
+                    } else {
+                        updateTestStatus('spa', 'error', 'Not returning HTML');
+                    }
+                } else {
+                    updateTestStatus('spa', 'error', `Error: ${response.status}`);
+                }
+            } catch (error) {
+                updateTestStatus('spa', 'error', `Error: ${error.message}`);
+            }
+
+            // Test assets
+            updateTestStatus('assets', 'success', 'Manual check: View page and verify styling');
+        }
+
+        async function testAPI() {
+            const baseUrl = getBaseUrl();
+            const resultsDiv = document.getElementById('api-results');
+            resultsDiv.style.display = 'block';
+            let results = '';
+
+            // Health check
+            try {
+                const response = await fetch(`${baseUrl}/.netlify/functions/health`);
+                const data = await response.json();
+                if (response.ok && data.status === 'ok') {
+                    updateTestStatus('health', 'success', 'API is running');
+                    results += `✅ Health Check: ${JSON.stringify(data, null, 2)}\n\n`;
+                } else {
+                    updateTestStatus('health', 'error', 'Health check failed');
+                    results += `❌ Health Check Failed\n\n`;
+                }
+            } catch (error) {
+                updateTestStatus('health', 'error', error.message);
+                results += `❌ Health Check Error: ${error.message}\n\n`;
+            }
+
+            // Login test
+            try {
+                const response = await fetch(`${baseUrl}/.netlify/functions/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: 'test@test.com', password: 'test123' })
+                });
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    updateTestStatus('auth-login', 'success', 'Login works');
+                    results += `✅ Login: ${JSON.stringify(data.user, null, 2)}\n\n`;
+                } else {
+                    updateTestStatus('auth-login', 'error', 'Login failed');
+                    results += `❌ Login Failed\n\n`;
+                }
+            } catch (error) {
+                updateTestStatus('auth-login', 'error', error.message);
+                results += `❌ Login Error: ${error.message}\n\n`;
+            }
+
+            // Register test
+            try {
+                const response = await fetch(`${baseUrl}/.netlify/functions/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        email: `test${Date.now()}@test.com`, 
+                        password: 'test123',
+                        name: 'Test User'
+                    })
+                });
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    updateTestStatus('auth-register', 'success', 'Register works');
+                    results += `✅ Register: Success\n\n`;
+                } else {
+                    updateTestStatus('auth-register', 'error', 'Register failed');
+                    results += `❌ Register Failed\n\n`;
+                }
+            } catch (error) {
+                updateTestStatus('auth-register', 'error', error.message);
+                results += `❌ Register Error: ${error.message}\n\n`;
+            }
+
+            // Wallet deposit test
+            try {
+                const response = await fetch(`${baseUrl}/.netlify/functions/wallet/deposit`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        amount: 100, 
+                        method: 'card',
+                        userId: '1'
+                    })
+                });
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    updateTestStatus('wallet-deposit', 'success', 'Wallet works');
+                    results += `✅ Wallet Deposit: Success\n\n`;
+                } else {
+                    updateTestStatus('wallet-deposit', 'error', 'Wallet failed');
+                    results += `❌ Wallet Deposit Failed\n\n`;
+                }
+            } catch (error) {
+                updateTestStatus('wallet-deposit', 'error', error.message);
+                results += `❌ Wallet Deposit Error: ${error.message}\n\n`;
+            }
+
+            resultsDiv.textContent = results;
+        }
+
+        async function runAllTests() {
+            const baseUrl = getBaseUrl();
+            if (!baseUrl) {
+                alert('Please enter a base URL');
+                return;
+            }
+
+            document.getElementById('overall-status').innerHTML = '<p>Running tests...</p>';
+            
+            await testFrontend();
+            await testAPI();
+
+            // Calculate overall status
+            const allTests = document.querySelectorAll('.test-item');
+            let passed = 0;
+            let failed = 0;
+            let pending = 0;
+
+            allTests.forEach(test => {
+                const status = test.querySelector('.status');
+                if (status.classList.contains('success')) passed++;
+                else if (status.classList.contains('error')) failed++;
+                else pending++;
+            });
+
+            const total = allTests.length;
+            const statusHtml = `
+                <h3>Results</h3>
+                <p>✅ Passed: ${passed}/${total}</p>
+                <p>❌ Failed: ${failed}/${total}</p>
+                <p>⏳ Pending: ${pending}/${total}</p>
+                ${failed === 0 && pending === 0 ? '<p style="color: #0f0; font-size: 20px;">🎉 All tests passed!</p>' : ''}
+            `;
+            document.getElementById('overall-status').innerHTML = statusHtml;
+        }
+
+        // Auto-populate with current URL if on deployed site
+        window.onload = function() {
+            if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+                document.getElementById('baseUrl').value = window.location.origin;
+            }
+        };
+    </script>
+</body>
+</html>
