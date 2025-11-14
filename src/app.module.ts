@@ -37,40 +37,77 @@ import { KycDocument } from './kyc/entities/kyc-document.entity';
     
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
-      useFactory: (configService: ConfigService) => ({
-        type: 'postgres',
-        host: configService.get('DB_HOST'),
-        port: configService.get('DB_PORT'),
-        username: configService.get('DB_USERNAME'),
-        password: configService.get('DB_PASSWORD'),
-        database: configService.get('DB_DATABASE'),
-        entities: [
-          User,
-          Wallet,
-          Transaction,
-          Bet,
-          Game,
-          GameSession,
-          Notification,
-          Referral,
-          Bonus,
-          UserBonus,
-          KycDocument,
-        ],
-        synchronize: process.env.NODE_ENV === 'development',
-        logging: process.env.NODE_ENV === 'development',
-      }),
+      useFactory: (configService: ConfigService) => {
+        const databaseUrl = configService.get('DATABASE_URL');
+        
+        if (databaseUrl) {
+          return {
+            type: 'postgres',
+            url: databaseUrl,
+            entities: [
+              User,
+              Wallet,
+              Transaction,
+              Bet,
+              Game,
+              GameSession,
+              Notification,
+              Referral,
+              Bonus,
+              UserBonus,
+              KycDocument,
+            ],
+            synchronize: process.env.NODE_ENV === 'development',
+            logging: process.env.NODE_ENV === 'development',
+            ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+          };
+        }
+
+        return {
+          type: 'postgres',
+          host: configService.get('DB_HOST'),
+          port: parseInt(configService.get('DB_PORT') || '5432', 10),
+          username: configService.get('DB_USERNAME'),
+          password: configService.get('DB_PASSWORD'),
+          database: configService.get('DB_DATABASE'),
+          entities: [
+            User,
+            Wallet,
+            Transaction,
+            Bet,
+            Game,
+            GameSession,
+            Notification,
+            Referral,
+            Bonus,
+            UserBonus,
+            KycDocument,
+          ],
+          synchronize: process.env.NODE_ENV === 'development',
+          logging: process.env.NODE_ENV === 'development',
+        };
+      },
       inject: [ConfigService],
     }),
 
     BullModule.forRootAsync({
       imports: [ConfigModule],
-      useFactory: (configService: ConfigService) => ({
-        redis: {
-          host: configService.get('REDIS_HOST') || 'localhost',
-          port: configService.get('REDIS_PORT') || 6379,
-        },
-      }),
+      useFactory: (configService: ConfigService) => {
+        const redisUrl = configService.get('REDIS_URL');
+
+        if (redisUrl) {
+          return {
+            redis: redisUrl,
+          };
+        }
+
+        return {
+          redis: {
+            host: configService.get('REDIS_HOST') || 'localhost',
+            port: parseInt(configService.get('REDIS_PORT') || '6379', 10),
+          },
+        };
+      },
       inject: [ConfigService],
     }),
 

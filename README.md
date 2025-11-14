@@ -255,6 +255,15 @@ docker build -t betting-backend .
 docker run -p 3000:3000 --env-file .env betting-backend
 ```
 
+### Railway Deployment
+1. Create a new project in [Railway](https://railway.app/) and connect this repository.
+2. Provision the PostgreSQL add-on and note the generated `DATABASE_URL`.
+3. (Optional) Provision the Redis add-on for Bull queues so `REDIS_URL` is available.
+4. In the Railway project settings, add all required environment variables from `.env.example`.
+5. Set the deployment branch to `feat-betting-backend-complete` or merge it into your main branch.
+6. Trigger a deployment. Railway will build the service using the provided `Dockerfile`.
+7. After the service is live, access `https://<project-id>.up.railway.app/health` for the health check and `https://<project-id>.up.railway.app/api/docs` for Swagger.
+
 ### Production Considerations
 - Use HTTPS in production
 - Configure proper CORS settings
