@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 10, 10, 10;
+  --background-end-rgb: 26, 26, 26;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --foreground-rgb: 0, 0, 0;
+    --background-start-rgb: 214, 219, 220;
+    --background-end-rgb: 255, 255, 255;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  background-color: theme('colors.dark.bg');
+  color: theme('colors.dark.text');
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-dark-bg text-dark-text;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-gold-primary to-gold-secondary text-dark-bg font-semibold py-3 px-6 rounded-lg hover:from-gold-secondary hover:to-gold-accent transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-gold-primary/50;
+  }
+  
+  .btn-secondary {
+    @apply bg-dark-surface text-gold-primary border border-gold-primary font-semibold py-3 px-6 rounded-lg hover:bg-gold-primary hover:text-dark-bg transition-all duration-300;
+  }
+  
+  .card {
+    @apply bg-dark-surface border border-dark-border rounded-xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:border-gold-primary/50;
+  }
+  
+  .nav-item {
+    @apply flex items-center space-x-2 px-4 py-3 rounded-lg transition-all duration-200 hover:bg-dark-surface hover:text-gold-primary text-dark-muted hover:text-gold-primary;
+  }
+  
+  .nav-item.active {
+    @apply bg-gradient-to-r from-gold-primary/20 to-gold-secondary/20 text-gold-primary border-l-4 border-gold-primary;
+  }
+}
